@@ -21,7 +21,7 @@ export declare const frameCaptionStyles: import("lit").CSSResult;
  * @remarks
  * **This is provenance, not decoration, and leaving it out is a correctness problem rather than a cosmetic one.** Changing the ayanamsa moves every longitude by up to a degree, which is enough to put a graha in a different rashi. A chart rendered without saying which frame produced it therefore cannot be reconciled against any other calculator, and a reader who changed the frame by accident concludes the component is broken rather than that they are comparing two different skies. Echoing it is the whole reason the response carries it.
  *
- * Renders nothing when the payload has no frame, so it is safe to call unconditionally on a response type that predates the field.
+ * Renders nothing when the payload has no frame or names the tropical zodiac, so it is safe to call unconditionally on a response type that predates the field.
  *
  * The label comes from {@link formatAyanamsa}, so `raman` reads "B.V. Raman" and `kp-newcomb` keeps its initialism, and a frame added upstream cannot arrive as a bare enum without a test failing.
  *

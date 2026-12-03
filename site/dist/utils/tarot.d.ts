@@ -1,3 +1,13 @@
+import type { RoxyDataElement } from './base-element.js';
+/** A card `imageUrl` drawn in the page language, a theme preset, a font pair and a signed colour pair (`?primary=...&accent=...&sig=...`); with none of them, or a URL that already carries a query, the URL as the API wrote it. */
+export declare function cardImageUrl(imageUrl: string, options: {
+    lang?: string;
+    theme?: string;
+    font?: string;
+    deckColors?: string;
+}): string;
+/** The card image at `imageUrl` in the element's language, theme preset, font pair and signed colours. */
+export declare function cardImage(host: RoxyDataElement<unknown>, imageUrl: string): string;
 /** The published name of an arcana in the page language (`Major Arcana`, `Große Arkana`), read from the API option labels. */
 export declare function arcanaText(locale: string | undefined, arcana: string): string;
 /** The published name of a suit in the page language (`Cups`, `Kelche`), read from the API option labels. */

@@ -273,6 +273,8 @@ export declare function deriveTitle(summary: string | undefined, endpoint: strin
  * The ONE rule the self-fetch component, the hosted embed and the one-tag widget script all ask, so the three never disagree about which forms open on a result. A POST is never one, because a request body with nothing required is usually an either-or the schema cannot state, and sending it empty is a 400 rather than a default reading.
  */
 export declare function opensOnLoad(model: FormModel, method: string): boolean;
+/** True when a form offers an optional free-text field only the visitor can write (a question to a spread), so the request is theirs to send and never one to send empty. */
+export declare function asksVisitor(model: FormModel): boolean;
 /**
  * Outcome-first submit-button label keyed off the endpoint intent. A paged collection is searched, chart and reading endpoints "Generate", divination endpoints "Cast", comparison endpoints "Compare", and lookup/reading GETs "Get reading". A generic verb beats a bare "Submit" on a widget a visitor never set up.
  *

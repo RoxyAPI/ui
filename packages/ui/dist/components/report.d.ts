@@ -39,8 +39,6 @@ export declare class RoxyReport extends RoxyDataElement<ReportResponse> {
     brandLogo?: string;
     /** The line printed at the foot of every page, such as a disclaimer or a booking note. */
     brandFooter?: string;
-    /** The theme preset the document is printed in, a `key` from `themes[]` in `components-catalog.json`; any other value is ignored. */
-    theme?: string;
     private readonly pdfUrl;
     private frameObserver?;
     protected ownRequest(): Record<string, unknown>;

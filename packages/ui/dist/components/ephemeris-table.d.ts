@@ -3,8 +3,7 @@ import { RoxyDataElement } from '../utils/base-element.js';
 /**
  * The two monthly-ephemeris responses this table renders. Structurally
  * identical: the Western one carries fourteen tropical bodies, the Vedic one
- * the nine sidereal Navagraha, and neither says which frame it is in, so the
- * component never claims one (see the class docblock).
+ * the nine Navagraha with the `frame` it was computed in (see the class docblock).
  */
 type EphemerisResponse = GetMonthlyTropicalEphemerisResponse | GetMonthlyEphemerisResponse;
 /**
@@ -57,12 +56,10 @@ type EphemerisResponse = GetMonthlyTropicalEphemerisResponse | GetMonthlyEphemer
  * `Retrograde Aug 1 - Aug 31` means what it says: retrograde on every day this
  * month.
  *
- * **No coordinate-system badge, deliberately.** The Western endpoint is always
- * tropical, but the Vedic one takes `coordinateSystem` as a REQUEST parameter
- * (`sidereal` by default, `tropical` on request) and echoes nothing about it in
- * the response, and neither response carries a `frame`. A card cannot label a
- * zodiac it was not told, and a wrong frame label on an ephemeris is worse than
- * none, so the roster of bodies is left to say what it says.
+ * **The frame is printed only when the response names a sidereal one.** The
+ * Vedic endpoint echoes its `coordinateSystem` as `frame`, so a sidereal month
+ * carries the shared frame caption; the Western response and a tropical Vedic
+ * month name no sidereal frame and carry none.
  *
  * `hide-readings` is a no-op here: neither endpoint returns a word of
  * interpretation, so there is nothing to take away.

@@ -112,6 +112,10 @@ export declare abstract class RoxyDataElement<T = unknown> extends RoxyLocalized
     brandAccent?: string;
     /** A published font pair (`fonts[]` in `components-catalog.json`) for body text and headings, its stylesheet loaded from beside the CDN script that served this element (an npm build imports `styles/fonts/{key}.css`); any other value is ignored. */
     font?: string;
+    /** The theme preset this element is drawn in, a `key` from `themes[]` in `components-catalog.json`: a report prints in it and a tarot card draws its art in it; any other value is ignored. */
+    theme?: string;
+    /** The signed colour pair a tarot card draws its art in, the query string the account dashboard prints (`?primary=...&accent=...&sig=...`). */
+    deckColors?: string;
     /** The hemisphere a Moon the component draws is seen from: `south` turns it half a circle, as the Southern Hemisphere sees it; absent or anything else reads as north. */
     hemisphere?: Hemisphere;
     /** Override the self-fetch form's submit-button label. Empty derives one from the endpoint. */
@@ -243,7 +247,7 @@ export declare abstract class RoxyDataElement<T = unknown> extends RoxyLocalized
         id: string;
     } & Record<string, unknown>): void;
     /**
-     * Open one row of this list in place. Only when this element can fetch for itself, a publishable key or a proxy route; a controlled host receives the select event and owns the navigation, so the DOM it was given stays byte-identical. The detail element is created once and reused across picks, carries the key, origin, proxy, section and reading switches and language of this element, and asks the API for the row in the language of the page.
+     * Open one row of this list in place. Only when this element can fetch for itself, a publishable key or a proxy route; a controlled host receives the select event and owns the navigation, so the DOM it was given stays byte-identical. The detail element is created once and reused across picks, carries the key, origin, proxy, section and reading switches, look and language of this element, and asks the API for the row in the language of the page.
      */
     protected openRow(id: string): void;
     /** True when the attribution credit renders: the attribute is present and not explicitly disabled. */

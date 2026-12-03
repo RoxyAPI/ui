@@ -16,8 +16,6 @@ export interface RoxyReportProps extends ElementAttrs {
     brandLogo?: string;
     /** A line printed at the foot of every page, such as a disclaimer or a booking note. */
     brandFooter?: string;
-    /** The theme preset the document is printed in, a key from `themes[]` in components-catalog.json. Any other value is ignored. */
-    theme?: 'practitioner' | 'eucalyptus' | 'kiln' | 'moonlit' | 'celeste';
     /** Endpoint path for built-in self-fetch, e.g. "astrology/natal-chart". Optional: with a publishableKey or submitUrl and no endpoint, the component fetches its default endpoint, or the one its config prop (mode, period, type, spread, detail) selects. Set it to render any other endpoint the component draws. Pass `data` and no key for controlled mode. */
     endpoint?: string;
     /** HTTP method for the self-fetch request. Defaults to the method of the endpoint in use, and to POST beside an explicit endpoint. */
@@ -54,6 +52,10 @@ export interface RoxyReportProps extends ElementAttrs {
     brandAccent?: string;
     /** A font pair from `fonts[]` in components-catalog.json, for body text and headings; import `@roxyapi/ui/styles/fonts/{key}.css` once to load its files. Any other value is ignored. */
     font?: 'fraunces-jost' | 'jost' | 'geist' | 'system';
+    /** A theme preset from `themes[]` in components-catalog.json, for what the API draws: a report prints in it and a tarot card draws its art in it. Any other value is ignored. */
+    theme?: 'practitioner' | 'eucalyptus' | 'kiln' | 'moonlit' | 'celeste';
+    /** The signed colour pair a tarot card draws its art in: the query string the RoxyAPI account dashboard prints under "Tarot deck in your colours" (`?primary=...&accent=...&sig=...`). */
+    deckColors?: string;
     /** The hemisphere a Moon the component draws is seen from: `south` turns it half a circle. Absent reads as north. */
     hemisphere?: 'north' | 'south';
 }

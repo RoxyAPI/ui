@@ -8,6 +8,8 @@
  *
  * These two helpers exist so that rule lives in one place rather than as a `??` at every call site, and so an English response, where the localized field simply is not there, degrades by construction instead of by remembering. Both take the KEY of the canonical field and derive its partner, so a mistyped key or a field that is not a display string is a compile error rather than a silent empty string.
  */
+/** A tropical sign in the page language, from the field-label feed the API publishes (`sign.{sign}`), else its canonical English name. */
+export declare function signName(lang: string | undefined, sign: string): string;
 /**
  * The label for a field NAME, which is a different problem from a field VALUE.
  *

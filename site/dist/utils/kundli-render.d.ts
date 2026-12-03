@@ -10,6 +10,8 @@ export interface PlacedGraha {
     /** The supplied longitude and nakshatra belong to D1, while the cell belongs to a varga. */
     natalReference?: boolean;
     longitude?: number;
+    /** The degree within the sign of the cell, in the chart's own division. */
+    degreeInRashi?: number;
     nakshatra?: {
         name?: string;
         pada?: number;
@@ -74,6 +76,7 @@ export declare function toKundliViewModel(meta: Record<string, {
     graha?: string;
     rashi?: string;
     longitude?: number;
+    degreeInRashi?: number;
     nakshatra?: {
         name?: string;
         pada?: number;

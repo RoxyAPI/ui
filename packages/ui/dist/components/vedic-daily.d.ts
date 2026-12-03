@@ -22,7 +22,7 @@ export declare class RoxyVedicDaily extends RoxyDataElement<Daily> {
     /** The five limbs, each with the instant it gives way to the next. */
     private renderPanchanga;
     /** The words this response gives a house. Read from `houseThemes` rather than from a table here, so the wording follows the lens the call was made with, and joined for display because it arrives as a list. */
-    private theme;
+    private houseTheme;
     /** The nine grahas, one row each, with the classical rule that produced the state. */
     private renderGrahas;
     /**

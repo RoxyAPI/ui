@@ -41,6 +41,10 @@ export interface RoxyCrystalGridProps {
     brandAccent?: string;
     /** A font pair from `fonts[]` in components-catalog.json, for body text and headings; import `@roxyapi/ui/styles/fonts/{key}.css` once to load its files. Any other value is ignored. */
     font?: 'fraunces-jost' | 'jost' | 'geist' | 'system';
+    /** A theme preset from `themes[]` in components-catalog.json, for what the API draws: a report prints in it and a tarot card draws its art in it. Any other value is ignored. */
+    theme?: 'practitioner' | 'eucalyptus' | 'kiln' | 'moonlit' | 'celeste';
+    /** The signed colour pair a tarot card draws its art in: the query string the RoxyAPI account dashboard prints under "Tarot deck in your colours" (`?primary=...&accent=...&sig=...`). */
+    deckColors?: string;
     /** The hemisphere a Moon the component draws is seen from: `south` turns it half a circle. Absent reads as north. */
     hemisphere?: 'north' | 'south';
     /** Fires when the underlying <roxy-crystal-grid> dispatches `roxy-symbol-select`. */
@@ -110,6 +114,12 @@ export declare const RoxyCrystalGrid: import("vue").DefineComponent<import("vue"
     font: {
         type: PropType<RoxyCrystalGridProps['font']>;
     };
+    theme: {
+        type: PropType<RoxyCrystalGridProps['theme']>;
+    };
+    deckColors: {
+        type: PropType<RoxyCrystalGridProps['deckColors']>;
+    };
     hemisphere: {
         type: PropType<RoxyCrystalGridProps['hemisphere']>;
     };
@@ -178,6 +188,12 @@ export declare const RoxyCrystalGrid: import("vue").DefineComponent<import("vue"
     };
     font: {
         type: PropType<RoxyCrystalGridProps['font']>;
+    };
+    theme: {
+        type: PropType<RoxyCrystalGridProps['theme']>;
+    };
+    deckColors: {
+        type: PropType<RoxyCrystalGridProps['deckColors']>;
     };
     hemisphere: {
         type: PropType<RoxyCrystalGridProps['hemisphere']>;

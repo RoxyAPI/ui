@@ -12,6 +12,7 @@ export declare class RoxyUpagrahaTable extends RoxyDataElement<UpagrahaResponse>
     static endpoints: readonly import("../generated/endpoint-defaults.js").SelfFetchEndpoint[];
     static styles: (import("lit").CSSResult[] | import("lit").CSSResult)[];
     protected renderData(d: UpagrahaResponse): unknown;
+    /** The `degreeInSign` echo repeats `degreeInRashi` and the `nakshatraIndex` repeats the printed name, so neither gets a column. */
     private renderGroup;
 }
 declare global {

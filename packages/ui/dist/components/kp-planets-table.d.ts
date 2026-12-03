@@ -7,6 +7,7 @@ import { RoxyDataElement } from '../utils/base-element.js';
 export declare class RoxyKpPlanetsTable extends RoxyDataElement<KpPlanetsResponse> {
     static endpoints: readonly import("../generated/endpoint-defaults.js").SelfFetchEndpoint[];
     static styles: (import("lit").CSSResult[] | import("lit").CSSResult)[];
+    /** `starLord` repeats `nakshatraLord` and `nakshatraNumber` repeats the printed name, so neither gets a column. */
     protected renderData(d: KpPlanetsResponse): import("lit").TemplateResult<1>;
 }
 declare global {

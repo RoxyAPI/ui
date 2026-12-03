@@ -30,6 +30,8 @@ export declare class RoxyDashaTimeline extends RoxyDataElement<DashaData> {
     /** Which panel is showing. Reset guarded in renderData when the data changes shape. */
     private view;
     protected renderData(d: DashaData): import("lit").TemplateResult<1>;
+    /** A graha in the page language, as the API names it in its own field labels; the canonical English stays the key everywhere else. */
+    private graha;
     /**
      * The full lord chain a drill-down sits under, e.g. Saturn > Venus > Rahu.
      *

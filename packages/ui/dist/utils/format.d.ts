@@ -98,6 +98,12 @@ export declare function formatInteger(locale: string | undefined, value: unknown
  * ```
  */
 export declare function formatList(locale: string | undefined, items: readonly string[]): string;
+/** A unit of time a span is written in. */
+export type SpanUnit = 'year' | 'month' | 'day' | 'hour' | 'minute';
+/** A number with its unit as the locale writes it, at most `dp` decimals: `2.5 days`, `2,5 Tage`, or narrow `5d`. */
+export declare function formatUnit(locale: string | undefined, value: number, unit: SpanUnit, dp?: number, display?: 'long' | 'narrow'): string;
+/** A span of whole units read at a glance (`8y 11m 5d`), abbreviated and joined as the locale writes them; a zero part is left out and an empty span reads as zero days. */
+export declare function formatSpanParts(locale: string | undefined, parts: Partial<Record<SpanUnit, number>>): string;
 /**
  * A number to at most `dp` decimals in the reader's notation: `2.5` in English, `2,5` in German.
  *

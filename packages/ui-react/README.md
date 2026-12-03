@@ -534,7 +534,7 @@ The same path carries the published font pairs as data: `ROXY_FONTS` (keyed by t
 
 `moonSvg({ illumination, waxing, hemisphere, eclipse, size, lang })` draws the Moon every component shows, from its lit fraction (0 to 100): the lit side, earthshine, the maria and a lunar or solar eclipse, turned for the Southern Hemisphere with `hemisphere: 'south'`. `lunarDayMoon(n)` gives the Moon of a tithi or a lunar day. Paint it with `styles/charts/moon.css`, or take only the lit outline on the unit disc with `litPath(k, waxing)`.
 
-Every planet, sign, aspect, trigram and hexagram glyph draws in `Roxy Symbols`, a symbol face that ships in this package. From the CDN script it loads by itself. In an npm build, import `@roxyapi/ui/styles/fonts/symbols.css` once, beside `tokens.css`; on a server, `symbolFontFaces()` lists its files, `fontFaceCss(faces, base)` writes the `@font-face` rules for them served under `base`, and `SYMBOL_FAMILY` names it. The glyphs themselves come from `planetGlyph`, `signGlyph`, `aspectSymbol`, `trigramGlyph` and `hexagramGlyph(n)`, each returning `undefined` for a name it does not know, plus `RETROGRADE_MARK`, `MUTUAL_MARK` and `BIRTHPLACE_MARK`.
+Every planet, sign, aspect, trigram and hexagram glyph draws in `Roxy Symbols`, a symbol face that ships in this package. From the CDN script it loads by itself. In an npm build, import `@roxyapi/ui/styles/fonts/symbols.css` once, beside `tokens.css` (`@roxyapi/ui-react/styles/fonts/symbols.css` or `@roxyapi/ui-vue/styles/fonts/symbols.css` when you install only a framework package); on a server, `symbolFontFaces()` lists its files, `fontFaceCss(faces, base)` writes the `@font-face` rules for them served under `base`, and `SYMBOL_FAMILY` names it. The glyphs themselves come from `planetGlyph`, `signGlyph`, `aspectSymbol`, `trigramGlyph` and `hexagramGlyph(n)`, each returning `undefined` for a name it does not know, plus `RETROGRADE_MARK`, `MUTUAL_MARK` and `BIRTHPLACE_MARK`.
 
 ## Most-used components per domain
 
@@ -826,6 +826,8 @@ const { data: cc } = await roxy.tarot.castCelticCross({
 <RoxyTarotSpread data={cc} />
 ```
 
+Every card image draws in the page language, and with `theme` in that preset's colours and typeface. For your own brand colours, set `deck-colors` (`deckColors` in React and Vue) to the query string your RoxyAPI account dashboard prints under Tarot deck in your colours.
+
 ### 12. Biorhythm (daily, forecast)
 
 Physical, emotional and intellectual cycles from a birth date alone, as a daily reading or a forward forecast with the critical days marked. Fits wellness, productivity, sports and couples apps.
@@ -1029,7 +1031,7 @@ roxy-natal-chart {
 
 ### Brand colour and font, one attribute each
 
-Every component takes `brand-color`, `brand-accent` and `font` (`brandColor`, `brandAccent`, `font` in React and Vue), so a site sets its brand without CSS. The colours are `#rgb` or `#rrggbb`, and the accent re-derives its ink and focus ring in both modes. `font` is a `key` from `fonts[]` in `components-catalog.json`, which lists each pair with its stylesheet and files, and it overrides the theme preset's default pair. From the CDN script, the pair's stylesheet loads from the same place as the script. In an npm build, import `@roxyapi/ui/styles/fonts/{key}.css` once, the same way as `tokens.css`, or copy `dist/styles/fonts` to your own origin and link it. A value that does not validate is ignored.
+Every component takes `brand-color`, `brand-accent` and `font` (`brandColor`, `brandAccent`, `font` in React and Vue), so a site sets its brand without CSS. The colours are `#rgb` or `#rrggbb`, and the accent re-derives its ink and focus ring in both modes. `font` is a `key` from `fonts[]` in `components-catalog.json`, which lists each pair with its stylesheet and files, and it overrides the theme preset's default pair. From the CDN script, the pair's stylesheet loads from the same place as the script. In an npm build, import `@roxyapi/ui/styles/fonts/{key}.css` once (the same path under `@roxyapi/ui-react` or `@roxyapi/ui-vue`), the same way as `tokens.css`, or copy `dist/styles/fonts` to your own origin and link it. A value that does not validate is ignored.
 
 A component that draws the Moon (the moon phase card, the panchang, the almanac, the forecast timeline) takes `hemisphere="south"` to show it as the Southern Hemisphere sees it, turned half a circle; absent reads as north. React and Vue: `hemisphere`; the one-tag widget: `data-hemisphere`.
 

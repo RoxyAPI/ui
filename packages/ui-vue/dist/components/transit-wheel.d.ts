@@ -48,6 +48,10 @@ export interface RoxyTransitWheelProps {
     brandAccent?: string;
     /** A font pair from `fonts[]` in components-catalog.json, for body text and headings; import `@roxyapi/ui/styles/fonts/{key}.css` once to load its files. Any other value is ignored. */
     font?: 'fraunces-jost' | 'jost' | 'geist' | 'system';
+    /** A theme preset from `themes[]` in components-catalog.json, for what the API draws: a report prints in it and a tarot card draws its art in it. Any other value is ignored. */
+    theme?: 'practitioner' | 'eucalyptus' | 'kiln' | 'moonlit' | 'celeste';
+    /** The signed colour pair a tarot card draws its art in: the query string the RoxyAPI account dashboard prints under "Tarot deck in your colours" (`?primary=...&accent=...&sig=...`). */
+    deckColors?: string;
     /** The hemisphere a Moon the component draws is seen from: `south` turns it half a circle. Absent reads as north. */
     hemisphere?: 'north' | 'south';
 }
@@ -117,6 +121,12 @@ export declare const RoxyTransitWheel: import("vue").DefineComponent<import("vue
     };
     font: {
         type: PropType<RoxyTransitWheelProps['font']>;
+    };
+    theme: {
+        type: PropType<RoxyTransitWheelProps['theme']>;
+    };
+    deckColors: {
+        type: PropType<RoxyTransitWheelProps['deckColors']>;
     };
     hemisphere: {
         type: PropType<RoxyTransitWheelProps['hemisphere']>;
@@ -189,6 +199,12 @@ export declare const RoxyTransitWheel: import("vue").DefineComponent<import("vue
     };
     font: {
         type: PropType<RoxyTransitWheelProps['font']>;
+    };
+    theme: {
+        type: PropType<RoxyTransitWheelProps['theme']>;
+    };
+    deckColors: {
+        type: PropType<RoxyTransitWheelProps['deckColors']>;
     };
     hemisphere: {
         type: PropType<RoxyTransitWheelProps['hemisphere']>;

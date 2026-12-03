@@ -25,6 +25,8 @@ export declare function longitudeToSignPosition(longitude: number): SignPosition
  * @param signLabel - The sign NAME to print. Pass the one the response carried whenever there is one: the degree and minute here are arithmetic on the longitude and always correct, but the sign is a name, and deriving it from a local table means the label can disagree with the sign printed beside it the moment a response answers in another language. Omitted, it falls back to the derived English name, which is right only while the caller has nothing better.
  */
 export declare function formatSignPosition(longitude: number, signLabel?: string): string;
+/** `12° Leo 34'` from the response degree within its sign when sent, else from the 0-360 longitude; empty when neither arrived. */
+export declare function formatPosition(inSign: number | undefined, sign: string | undefined, longitude: number | undefined): string;
 /** `12°34'` from a raw ecliptic longitude: the degree and minute within the sign, truncated to the minute, the form a wheel prints beside a glyph and a cusp. */
 export declare function formatWheelDegree(longitude: number): string;
 /**
