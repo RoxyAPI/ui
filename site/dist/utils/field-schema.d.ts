@@ -210,8 +210,8 @@ export declare function repeatFields(fields: readonly FieldDef[], key: string, i
 export declare function optionKind(values: readonly string[]): 'tiles' | 'select';
 /** True for choices that read as an index (letters, two-character codes) rather than words. */
 export declare function isIndex(values: readonly string[]): boolean;
-/** The properties a document operation (one the spec costs above a single call) takes from its host rather than its visitor: the output format, the white-label branding and whether the written reading prints. */
-export declare const DOCUMENT_ENVELOPE: readonly ['format', 'branding', 'readings'];
+/** The properties a document operation (one the spec costs above a single call) takes from its host rather than its visitor: the output format, the white-label branding, whether the written reading prints and the token that saves the same document unbilled. */
+export declare const DOCUMENT_ENVELOPE: readonly ['format', 'branding', 'readings', 'saveToken'];
 /** The latitude+longitude+timezone trio the form suppresses in favour of a city search. Centralised so the render path and tests agree. */
 export declare const LOCATION_TRIO: readonly ['latitude', 'longitude', 'timezone'];
 /**

@@ -9,7 +9,8 @@ type PanchangData = GetBasicPanchangResponse | GetDetailedPanchangResponse;
  * The main grid lists the five limbs (tithi, nakshatra, yoga, karana, vara),
  * each with the reading that comes with it: the tithi ruling planet, deity,
  * element and how far it has elapsed; the nakshatra lord, deity and symbol; the
- * yoga and karana characteristics. Detailed mode adds the sunrise placements a
+ * yoga and karana characteristics, which `hide-readings` drops with the
+ * whole-day reading detailed mode closes on. Detailed mode adds the sunrise placements a
  * reader scans first (Moon rashi, Sun rashi, Sun nakshatra, current hora), the
  * exact transition times including the Moon sign change, and groups every timed
  * window into auspicious (fixed muhurtas plus each Amrit Kalam) and

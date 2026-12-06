@@ -1,4 +1,5 @@
 import { LitElement, type PropertyValues } from 'lit';
+import type { FontKey } from '../styles/fonts.js';
 /**
  * The base every element that writes WORDS extends: it resolves the page language and translates its own chrome.
  *
@@ -16,7 +17,7 @@ export declare abstract class RoxyLocalizedElement extends LitElement {
     /** Every glyph draws in the symbol face, so an element that drew one loads the face's stylesheet, once per page. */
     protected updated(changed: PropertyValues): void;
     /** The host declarations for the font pair this element shows (`explicit`, else the theme's `--roxy-font`), loading that pair's files once; empty when neither names a pair. Words are drawn in it, so every element resolves it here. */
-    protected fontDeclarations(explicit?: string): string;
+    protected fontDeclarations(explicit?: string, preset?: FontKey): string;
     /** {@link RoxyLocalizedElement.fontDeclarations} as the in-tree host rule an element with no brand attributes renders first. */
     protected renderFontStyle(): unknown;
     /**

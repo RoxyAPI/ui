@@ -207,13 +207,14 @@ roxy-natal-chart {
 
 ### Brand attributes
 
-Three optional attributes on every component set the brand without CSS. A value that does not validate is ignored, so a typo never reaches the page.
+Four optional attributes on every component set the brand without CSS. A value that does not validate is ignored, so a typo never reaches the page.
 
-| Attribute      | Accepts                                             | Sets                                                                                                                       |
-| -------------- | --------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| `brand-color`  | `#rgb` or `#rrggbb`                                 | `--roxy-primary`                                                                                                           |
-| `brand-accent` | `#rgb` or `#rrggbb`                                 | `--roxy-accent`, with `--roxy-accent-ink` and `--roxy-ring` derived from it in both modes                                  |
-| `font`         | a `key` from `fonts[]` in `components-catalog.json` | `--roxy-font-sans` and `--roxy-font-display` over the preset default, and loads only that pair, from beside the CDN script |
+| Attribute      | Accepts                                              | Sets                                                                                                                                         |
+| -------------- | ---------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| `brand-color`  | `#rgb` or `#rrggbb`                                  | `--roxy-primary`                                                                                                                             |
+| `brand-accent` | `#rgb` or `#rrggbb`                                  | `--roxy-accent`, with `--roxy-accent-ink` and `--roxy-ring` derived from it in both modes                                                    |
+| `font`         | a `key` from `fonts[]` in `components-catalog.json`  | `--roxy-font-sans` and `--roxy-font-display` over the preset default, and loads only that pair, from beside the CDN script                   |
+| `theme`        | a `key` from `themes[]` in `components-catalog.json` | the whole preset on this component alone, light and dark, with no stylesheet on the page; `brand-color`, `brand-accent` and `font` still win |
 
 ```html
 <roxy-natal-chart brand-color="#3e2a2c" brand-accent="#914955" font="fraunces-jost"></roxy-natal-chart>
@@ -221,7 +222,7 @@ Three optional attributes on every component set the brand without CSS. A value 
 
 In an npm build, import `@roxyapi/ui/styles/fonts/{key}.css` once (or copy `dist/styles/fonts` to your origin), the same way as `tokens.css`; fonts never load from a host the page did not choose. The symbol face every glyph draws in is `@roxyapi/ui/styles/fonts/symbols.css`, imported the same way; from the CDN script it loads by itself.
 
-On `<roxy-report>` the same three brand the document as well as the form, and `theme`, a `key` from `themes[]` in `components-catalog.json`, prints the document in that preset; link the same preset stylesheet ([Theme presets](#theme-presets)) and the form matches it.
+On `<roxy-report>` the same four brand the document as well as the form.
 
 ### Dark mode
 
@@ -358,6 +359,8 @@ The default look is built in and adapts to the host page. Each named preset is o
 | Celeste    | `celeste`, `dist/styles/themes/celeste.css`           | The roxyapi.com look: near-black ink on near-white, a teal accent, the system font and crisp corners |
 
 In an npm build, import `@roxyapi/ui/styles/themes/{key}.css` once instead of the link.
+
+To draw one component in a preset, set `theme="{key}"` on it instead (`data-theme` on the one-tag widget, `theme` in React and Vue): no stylesheet loads, the OS preference and a `data-theme` or `.dark` ancestor still pick light or dark, two components on one page can wear two presets, and a page that also links the preset paints the same colours. A token you declare on the element itself still outranks it; one on `:root` does not.
 
 A preset loads no font. It names its default pair in `--roxy-font`, a `key` from `fonts[]` (published as `font` on each entry of `themes[]`), and each component sets both stacks from that pair and loads only its files, from where the component is served; a `font` attribute overrides it, and a font stack the page sets itself outranks the preset default. Set `--roxy-font` on `:root` to choose a pair for a whole page. Rosewater, Eucalyptus, Kiln and Moonlit default to `fraunces-jost` and share generous radii (`--roxy-radius-sm: 0.4375rem`, `--roxy-radius-md: 0.875rem`, `--roxy-radius-lg: 1.575rem`). Celeste defaults to `system` and sets `--roxy-radius-sm: 0.125rem`, `--roxy-radius-md: 0.25rem`, `--roxy-radius-lg: 0.375rem`.
 

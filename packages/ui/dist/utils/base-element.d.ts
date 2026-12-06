@@ -112,7 +112,7 @@ export declare abstract class RoxyDataElement<T = unknown> extends RoxyLocalized
     brandAccent?: string;
     /** A published font pair (`fonts[]` in `components-catalog.json`) for body text and headings, its stylesheet loaded from beside the CDN script that served this element (an npm build imports `styles/fonts/{key}.css`); any other value is ignored. */
     font?: string;
-    /** The theme preset this element is drawn in, a `key` from `themes[]` in `components-catalog.json`: a report prints in it and a tarot card draws its art in it; any other value is ignored. */
+    /** The theme preset this element draws in with no stylesheet on the page, a `key` from `themes[]` in `components-catalog.json`; a report prints in it and a tarot card draws its art in it; any other value is ignored. */
     theme?: string;
     /** The signed colour pair a tarot card draws its art in, the query string the account dashboard prints (`?primary=...&accent=...&sig=...`). */
     deckColors?: string;
@@ -229,6 +229,8 @@ export declare abstract class RoxyDataElement<T = unknown> extends RoxyLocalized
     private onMore;
     /** The request behind the result on screen when this element fetched it, else undefined: a controlled host owns its data, so nothing offers to fetch a sibling of it. */
     protected get fetchedRequest(): RoxyRequest | undefined;
+    /** Fetch a sibling of the result on screen and hand it back without swapping it in (the PDF beside a document read in place); undefined when nothing on screen was fetched, so a controlled host sends nothing. */
+    protected fetchBeside<R>(next: (req: RoxyRequest) => RoxyRequest): Promise<R> | undefined;
     /**
      * Fetch a sibling of the result on screen (another period of a horoscope) and swap it in when it lands, keeping the current result in view meanwhile and on failure.
      *

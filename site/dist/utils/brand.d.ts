@@ -17,8 +17,12 @@ export declare function brandDeclarations(brand: {
     brandColor?: string;
     brandAccent?: string;
 }): string;
-/** The font pair an element declares: its own valid `font`, else the key a theme preset (or a page) names in `--roxy-font`, on the element or inherited (read with the element's own written pair off), unless the page set a font stack of its own, else none, which keeps the page font. An element drawn inside another one declares nothing of its own unless asked, because it inherits the pair from the element that draws it. */
-export declare function resolveFontKey(host: Element, explicit?: string): FontKey | undefined;
+/**
+ * The host declarations that draw one element in a theme preset with no stylesheet on the page: every preset colour as `light-dark(light, dark)`, so the OS preference and a `data-theme` or `.dark` ancestor still pick the mode, plus the preset radius and shadow, then every token the sheet derives from those, re-derived on the element as the sheet derives it on the page.
+ */
+export declare function presetDeclarations(theme: string | undefined): string;
+/** The font pair an element declares: its own valid `font`, else the pair of its own `theme` preset, else the key a theme preset (or a page) names in `--roxy-font`, on the element or inherited (read with the element's own written pair off), unless the page set a font stack of its own, else none, which keeps the page font. An element drawn inside another one declares nothing of its own unless asked, because it inherits the pair from the element that draws it. */
+export declare function resolveFontKey(host: Element, explicit?: string, preset?: FontKey): FontKey | undefined;
 /** The host declarations for a pair: the key, so a nested element resolves the same pair, and both stacks. */
 export declare function fontDeclarations(key: FontKey): string;
 /** Link a font pair's stylesheet into the document once; a system pair adds nothing. */
