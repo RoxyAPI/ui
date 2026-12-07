@@ -16,9 +16,9 @@ import { RoxyDataElement } from '../utils/base-element.js';
  * last two cells are deliberately EMPTY. They are not rendered as a dash or a
  * placeholder: both read as data that failed to arrive.
  *
- * The positions grid is the default view. Under it sits the whole-chart
- * reading, then the chart-wide conditions and readings as collapsed accordions
- * so they never crowd the table: combust grahas (astangata), planetary wars
+ * The positions grid is the default view; the whole-chart reading belongs to
+ * the kundli drawn above it. Under the grid sit the chart-wide conditions and
+ * readings as collapsed accordions so they never crowd the table: combust grahas (astangata), planetary wars
  * (graha yuddha), per-graha rashi and nakshatra interpretations, the active
  * classical yogas (present === true), and the twelve houses read for this
  * chart. Each block renders only when its source is non-empty.

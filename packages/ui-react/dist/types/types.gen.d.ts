@@ -37827,7 +37827,7 @@ export type CalculateLuckPillarsResponses = {
             luckPillarIndex: number;
         }>;
         /**
-         * One-paragraph reading of the sequence direction and its start.
+         * The luck reading in the second person, written for this chart: the direction and the age the sequence starts, the decade annualFromYear falls in when it is sent (else the first decade) with its Ten God and family, the next change of family after it, and one invitation. One person reads the same text on every call.
          */
         summary: string;
     };
@@ -38128,7 +38128,7 @@ export type CalculateDayMasterStrengthResponses = {
              */
             contribution: number;
             /**
-             * What the factor actually found in this chart, in one clause.
+             * What the factor actually found in this chart, in one clause, with the element names in the requested language.
              */
             detail: string;
         }>;
@@ -38166,7 +38166,7 @@ export type CalculateDayMasterStrengthResponses = {
             reading: string;
         }>;
         /**
-         * One-paragraph reading composed from the verdict, the seasonal state, and the rooting finding.
+         * The strength reading in the second person, written for this chart: the Day Master and its verdict, what the birth season means for carrying energy, the rooting finding, and the favourable elements read as balance, or the centred chart when the verdict is balanced. One person reads the same text on every call.
          */
         summary: string;
     };
@@ -38975,7 +38975,7 @@ export type CalculateBaziCompatibilityResponses = {
          */
         challengingCount: number;
         /**
-         * One-paragraph reading of the balance between binding and breaking interactions.
+         * The pairing read in the second person to person A: both Day Masters, what the Day Master of person B is to that of person A, and the interactions that matter most, each named with the life areas it joins in each chart. Names never print. The same pair reads the same text on every call.
          */
         summary: string;
     };
@@ -39364,7 +39364,7 @@ export type CalculateAnnualForecastResponses = {
             keynote: string;
         };
         /**
-         * How the annual branch stands to the NATAL YEAR branch. same is the twelve-yearly return of the birth animal, the year commonly called ben ming nian. clash, harm and punishment are the three breaking relations, and none means the two branches form no structural relation at all. Always English, whatever the lang parameter says.
+         * How the annual branch stands to the NATAL YEAR branch. same is the twelve-yearly return of the birth animal, the year commonly called ben ming nian. clash, harm and punishment are the three breaking relations, six-combination is the binding pair, and none means none of these direct relations holds, though the year branch may still join a wider pattern such as a trine. A pair that is both a punishment and a six combination reads punishment here, and the interactions list carries the bond beside it. Always English, whatever the lang parameter says.
          */
         yearBranchRelation: string;
         /**
@@ -39425,7 +39425,7 @@ export type CalculateAnnualForecastResponses = {
             meaning: string;
         }>;
         /**
-         * One-paragraph reading of what the year asks of this chart.
+         * The year read in the second person against this chart: the Ten God of the annual stem and what it asks, the Ten God of the annual branch, how the annual animal stands to the birth year animal, and the natal pillars the year meets, each named by its life area. One person reads the same text for one year on every call.
          */
         summary: string;
     };

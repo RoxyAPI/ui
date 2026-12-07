@@ -1,5 +1,5 @@
 import type { RoxyDataElement } from './base-element.js';
-/** A card `imageUrl` drawn in the page language, a theme preset, a font pair and a signed colour pair (`?primary=...&accent=...&sig=...`); with none of them, or a URL that already carries a query, the URL as the API wrote it. */
+/** A card `imageUrl` drawn in the page language, a theme preset, a font pair and a signed colour pair (`?primary=...&accent=...&sig=...`), added after any option the URL already carries, which wins; with nothing to add, the URL as written. */
 export declare function cardImageUrl(imageUrl: string, options: {
     lang?: string;
     theme?: string;
