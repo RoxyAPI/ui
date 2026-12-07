@@ -71,7 +71,7 @@ export declare class ApiError extends Error {
 /** The header naming this library on a request sent straight to the RoxyAPI host. */
 export declare const SDK_CLIENT_HEADER = "X-SDK-Client";
 /** This library and its version, as every RoxyAPI SDK names itself. */
-export declare const SDK_CLIENT = "roxy-sdk-ui/1.14.1";
+export declare const SDK_CLIENT = "roxy-sdk-ui/1.14.2";
 /** The key refusal that applies to a route, or undefined when it may send; a proxy route holds its own key, so none applies there. */
 export declare function routeRefusal(route: ApiRoute): KeyRefusal | undefined;
 /** True when a route can reach the API at all: it carries a publishable key it may send, or a proxy route that holds one. */

@@ -7,7 +7,7 @@ export type NatalChartResponse = {
      */
     interpretation?: {
         /**
-         * Whole-chart natal reading connecting the Sun, Moon, Ascendant, central signature and the tension that shapes their expression.
+         * Whole-chart natal reading connecting the Sun, Moon, Ascendant, central signature and the tension that shapes their expression. Paragraphs, where there is more than one, are separated by a blank line (\n\n).
          */
         opening: string;
         /**
@@ -1018,7 +1018,7 @@ export type TransitsResponse = {
          */
         summary: string;
         /**
-         * The whole sky read as one piece in short paragraphs: the long season set by the slow bodies, the transits easing the way, the nearer ones and the Moon of the day, drawn from every aspect found.
+         * The whole sky read as one piece in short paragraphs: the long season set by the slow bodies, the transits easing the way, the nearer ones and the Moon of the day, drawn from every aspect found. Paragraphs, where there is more than one, are separated by a blank line (\n\n).
          */
         detailed: string;
     };
@@ -3286,7 +3286,7 @@ export type BirthChartResponse = {
          */
         summary: string;
         /**
-         * The whole-chart reading in three paragraphs separated by a blank line: how the Lagna (ascendant) rashi and the Moon rashi relate, counted from each other, with the paksha (lunar fortnight) of birth, or the dark Moon when the Moon is combust; where the Lagna lord sits, its strength and its distance from the Moon; then the chart signature, such as a Pancha Mahapurusha or Gajakesari yoga, a cluster of grahas in one bhava, or an exalted graha.
+         * The whole-chart reading in three paragraphs: how the Lagna (ascendant) rashi and the Moon rashi relate, counted from each other, with the paksha (lunar fortnight) of birth, or the dark Moon when the Moon is combust; where the Lagna lord sits, its strength and its distance from the Moon; then the chart signature, such as a Pancha Mahapurusha or Gajakesari yoga, a cluster of grahas in one bhava, or an exalted graha. Paragraphs, where there is more than one, are separated by a blank line (\n\n).
          */
         detailed: string;
     };
@@ -8022,7 +8022,7 @@ export type Card = {
          */
         keywords: Array<string>;
         /**
-         * Full narrative interpretation of the card in this orientation. Covers symbolism, life lessons, and guidance for the querent.
+         * Full narrative interpretation of the card in this orientation. Covers symbolism, life lessons, and guidance for the querent. Paragraphs, where there is more than one, are separated by a blank line (\n\n).
          */
         description: string;
         /**
@@ -8055,7 +8055,7 @@ export type Card = {
          */
         keywords: Array<string>;
         /**
-         * Full narrative interpretation of the card in this orientation. Covers symbolism, life lessons, and guidance for the querent.
+         * Full narrative interpretation of the card in this orientation. Covers symbolism, life lessons, and guidance for the querent. Paragraphs, where there is more than one, are separated by a blank line (\n\n).
          */
         description: string;
         /**
@@ -8118,7 +8118,7 @@ export type DrawnCard = {
      */
     keywords: Array<string>;
     /**
-     * Full interpretation of this card in its current orientation, providing detailed divination guidance.
+     * Full interpretation of this card in its current orientation, providing detailed divination guidance. Paragraphs, where there is more than one, are separated by a blank line (\n\n).
      */
     meaning: string;
     /**
@@ -11182,7 +11182,7 @@ export type GetCurrentMoonPhaseResponses = {
              */
             summary: string;
             /**
-             * Daily moon phase reading: the gift and strain of the phase in the Moon sign; the primary phase (New Moon, First Quarter Moon, Full Moon or Last Quarter Moon) when it is exact today or tomorrow, otherwise how far the phase has run between two primaries; the next primary phase and its date in the request timezone; and a closing line for the day, written with its reading. Paragraphs are separated by blank lines; the same request inputs read the same text.
+             * Daily moon phase reading: the gift and strain of the phase in the Moon sign; the primary phase (New Moon, First Quarter Moon, Full Moon or Last Quarter Moon) when it is exact today or tomorrow, otherwise how far the phase has run between two primaries; the next primary phase and its date in the request timezone; and a closing line for the day, written with its reading. Paragraphs are separated by blank lines; the same request inputs read the same text. Paragraphs, where there is more than one, are separated by a blank line (\n\n).
              */
             detailed: string;
         };
@@ -11746,7 +11746,7 @@ export type CalculateSynastryResponses = {
              */
             summary: string;
             /**
-             * A connected relationship reading through easy contacts, hard contacts and reciprocal house overlays, ending with guidance for the bond.
+             * A connected relationship reading through easy contacts, hard contacts and reciprocal house overlays, ending with guidance for the bond. Paragraphs, where there is more than one, are separated by a blank line (\n\n).
              */
             detailed: string;
         };
@@ -13545,7 +13545,7 @@ export type CalculateTransitAspectsResponses = {
              */
             summary: string;
             /**
-             * The whole sky read as one piece in short paragraphs: the long season set by the slow bodies, the transits easing the way, the nearer ones and the Moon of the day, drawn from every aspect before any filter applies.
+             * The whole sky read as one piece in short paragraphs: the long season set by the slow bodies, the transits easing the way, the nearer ones and the Moon of the day, drawn from every aspect before any filter applies. Paragraphs, where there is more than one, are separated by a blank line (\n\n).
              */
             detailed: string;
         };
@@ -16083,7 +16083,7 @@ export type GetDailyHoroscopeResponses = {
          */
         advice: string;
         /**
-         * The full column for this period, ready to run as one piece, its paragraphs, where it has more than one, separated by a blank line. Names the events driving it and the dates they fall on, read into the whole-sign houses of this sign. Typically 80 to 120 words. The six section fields each open on an event or standing planet of their own read through their life area, the one named in focus on the lead of this column, so render either shape and never both. Deterministic: the same sign and period always returns the same column.
+         * The full column for this period, ready to run as one piece. Paragraphs, where there is more than one, are separated by a blank line (\n\n). Names the events driving it and the dates they fall on, read into the whole-sign houses of this sign. Typically 80 to 120 words. The six section fields each open on an event or standing planet of their own read through their life area, the one named in focus on the lead of this column, so render either shape and never both. Deterministic: the same sign and period always returns the same column.
          */
         column: string;
         /**
@@ -16417,7 +16417,7 @@ export type GetWeeklyHoroscopeResponses = {
          */
         advice: string;
         /**
-         * The full column for this period, ready to run as one piece, its paragraphs, where it has more than one, separated by a blank line. Names the events driving it and the dates they fall on, read into the whole-sign houses of this sign. Typically 120 to 160 words. The six section fields each open on an event or standing planet of their own read through their life area, the one named in focus on the lead of this column, so render either shape and never both. Deterministic: the same sign and period always returns the same column.
+         * The full column for this period, ready to run as one piece. Paragraphs, where there is more than one, are separated by a blank line (\n\n). Names the events driving it and the dates they fall on, read into the whole-sign houses of this sign. Typically 120 to 160 words. The six section fields each open on an event or standing planet of their own read through their life area, the one named in focus on the lead of this column, so render either shape and never both. Deterministic: the same sign and period always returns the same column.
          */
         column: string;
         /**
@@ -16722,7 +16722,7 @@ export type GetMonthlyHoroscopeResponses = {
          */
         advice: string;
         /**
-         * The full column for this period, ready to run as one piece, its paragraphs, where it has more than one, separated by a blank line. Names the events driving it and the dates they fall on, read into the whole-sign houses of this sign. Typically 180 to 250 words. The six section fields each open on an event or standing planet of their own read through their life area, the one named in focus on the lead of this column, so render either shape and never both. Deterministic: the same sign and period always returns the same column.
+         * The full column for this period, ready to run as one piece. Paragraphs, where there is more than one, are separated by a blank line (\n\n). Names the events driving it and the dates they fall on, read into the whole-sign houses of this sign. Typically 180 to 250 words. The six section fields each open on an event or standing planet of their own read through their life area, the one named in focus on the lead of this column, so render either shape and never both. Deterministic: the same sign and period always returns the same column.
          */
         column: string;
         /**
@@ -17057,7 +17057,7 @@ export type GetYearlyHoroscopeResponses = {
          */
         advice: string;
         /**
-         * The full column for this period, ready to run as one piece, its paragraphs, where it has more than one, separated by a blank line. Names the events driving it and the dates they fall on, read into the whole-sign houses of this sign. Typically 190 to 320 words. The six section fields each open on an event or standing planet of their own read through their life area, the one named in focus on the lead of this column, so render either shape and never both. Deterministic: the same sign and period always returns the same column.
+         * The full column for this period, ready to run as one piece. Paragraphs, where there is more than one, are separated by a blank line (\n\n). Names the events driving it and the dates they fall on, read into the whole-sign houses of this sign. Typically 190 to 320 words. The six section fields each open on an event or standing planet of their own read through their life area, the one named in focus on the lead of this column, so render either shape and never both. Deterministic: the same sign and period always returns the same column.
          */
         column: string;
         /**
@@ -21186,7 +21186,7 @@ export type GetCurrentDashaResponses = {
              */
             summary: string;
             /**
-             * Chart-based reading of the current Vimshottari period, its progress at the reading instant, the finer timing and the next period. Paragraphs are separated by blank lines.
+             * Chart-based reading of the current Vimshottari period, its progress at the reading instant, the finer timing and the next period. Paragraphs, where there is more than one, are separated by a blank line (\n\n).
              */
             detailed: string;
         };
@@ -24619,7 +24619,7 @@ export type GetDetailedPanchangResponses = {
              */
             summary: string;
             /**
-             * The whole-day reading in three paragraphs: tithi, vara and nakshatra; the yoga and karana read beside the tithi, with one invitation; the local Brahma muhurta, Abhijit and Rahu kaal windows and a close.
+             * The whole-day reading in three paragraphs: tithi, vara and nakshatra; the yoga and karana read beside the tithi, with one invitation; the local Brahma muhurta, Abhijit and Rahu kaal windows and a close. Paragraphs, where there is more than one, are separated by a blank line (\n\n).
              */
             detailed: string;
         };
@@ -33839,7 +33839,7 @@ export type GenerateBodygraphResponses = {
              */
             summary: string;
             /**
-             * The whole-chart reading in two paragraphs separated by a blank line: the shape of your definition and what drives your Throat, then your two Sun gates and the two Earth gates that complete your incarnation cross.
+             * The whole-chart reading in two paragraphs: the shape of your definition and what drives your Throat, then your two Sun gates and the two Earth gates that complete your incarnation cross. Paragraphs, where there is more than one, are separated by a blank line (\n\n).
              */
             detailed: string;
         };
@@ -62170,7 +62170,7 @@ export type GetDailyCardResponses = {
         seed: string;
         card: DrawnCard;
         /**
-         * Concise daily tarot message summarizing the card, its orientation, key themes, and brief guidance for the day.
+         * The daily tarot message: the date, the card and its orientation, its key themes, and the full card meaning, ready to print as the reading of the day. Paragraphs, where there is more than one, are separated by a blank line (\n\n).
          */
         dailyMessage: string;
     };
@@ -62374,7 +62374,7 @@ export type CastYesNoResponses = {
             imageUrl: string;
         };
         /**
-         * Contextual narrative explaining why this card answers the question with this result. Connects card meaning, orientation, and arcana strength into actionable guidance.
+         * Contextual narrative explaining why this card answers the question with this result, followed by the full card meaning. Paragraphs, where there is more than one, are separated by a blank line (\n\n).
          */
         interpretation: string;
     };
@@ -67824,7 +67824,7 @@ export type GetDailyHexagramResponses = {
             };
         };
         /**
-         * Concise daily message summarizing the hexagram guidance
+         * The daily I Ching message: the date, the hexagram in English and Chinese, and its full practical advice, ready to print as the guidance of the day.
          */
         dailyMessage: string;
     };
@@ -72280,7 +72280,7 @@ export type GetDailyDreamSymbolResponses = {
             meaning: string;
         };
         /**
-         * Concise daily message summarizing the dream symbol and its key themes for quick reflection.
+         * The daily dream message: the date, the symbol and its full meaning, ready to print as the reflection of the day.
          */
         dailyMessage: string;
     };
