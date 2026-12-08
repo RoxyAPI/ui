@@ -34332,6 +34332,19 @@ export type CalculateConnectionResponses = {
      */
     200: {
         /**
+         * A reading of the whole connection chart that connects the composite definition, the channel dynamics and the centers between two people, written for this pair in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish.
+         */
+        interpretation: {
+            /**
+             * The pair in three sentences: how the bond may feel, tied to its lead channel; the centers you define together and the shape they make; then the openness you share.
+             */
+            summary: string;
+            /**
+             * The connection reading: each dynamic between you, the spark first, its leading channels read through their meaning and the rest named, with one spark channel gate by gate; then the centers one of you defines where the other is open, those only the pair defines and those you both define. Written to person A as you, with person B as they; one pair reads one text in either order. Paragraphs, where there is more than one, are separated by a blank line (\n\n).
+             */
+            detailed: string;
+        };
+        /**
          * All unique active Human Design gate numbers for person A, in ascending order, including hanging gates that do not complete a channel. Use with personBGates to draw every activation on the combined bodygraph. Gate numbers are machine identifiers and do not change with lang.
          */
         personAGates?: Array<number>;
@@ -34618,6 +34631,19 @@ export type CalculatePentaResponses = {
      */
     200: {
         /**
+         * A reading of the whole Penta that connects its complete channels, its upper and lower halves and its gaps, written for this group in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish.
+         */
+        interpretation: {
+            /**
+             * The group in two or three sentences: how it may feel together, tied to its lead Penta channel; how many of the six channels it completes and on which side; then the channels with a gap.
+             */
+            summary: string;
+            /**
+             * The group reading: what a Penta is; the lead channel, the next complete one and the first with a gap read through their meaning, with how many of you carry each, and the other channels named by state; gaps read as where the group may feel a pull or lean on someone outside; then a close. Written to the group as a whole, no member singled out; one group reads one text in any member order. Paragraphs, where there is more than one, are separated by a blank line (\n\n).
+             */
+            detailed: string;
+        };
+        /**
          * Number of people in the group, always between 3 and 5.
          */
         memberCount: number;
@@ -34895,6 +34921,19 @@ export type GenerateTransitResponses = {
      * Transit overlay with transiting activations, completed channels, temporary centers, and a summary
      */
     200: {
+        /**
+         * A reading of the transit as it lands on this chart, written in second person for this birth and date in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish.
+         */
+        interpretation: {
+            /**
+             * The transit in a few sentences: how it may feel, tied to the longest channel it completes for you; the Sun gate, as the backdrop everyone shares or as part of your own chart; then what the sky does to your chart: the open centers it lends definition to, a channel it completes, or the quiet when nothing completes.
+             */
+            summary: string;
+            /**
+             * The transit reading in two paragraphs: the transit gates meeting your own gates, the longest held first, each with the channel it completes, the day that planet leaves the gate and the two gate themes, then the rest by name and the channels the sky completes for everyone; then what the borrowed centers lend, closing on your authority, which no transit changes. Written for the transit date, so a daily reader meets fresh wording each day. Paragraphs, where there is more than one, are separated by a blank line (\n\n).
+             */
+            detailed: string;
+        };
         /**
          * Date the transit overlay was computed for, in YYYY-MM-DD UTC.
          */
@@ -36700,6 +36739,19 @@ export type CalculateVariablesResponses = {
      */
     200: {
         /**
+         * A reading of the whole Variables configuration that connects the four arrows, their Colors and their directions, written for this birth in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish.
+         */
+        interpretation: {
+            /**
+             * The four arrows in two or three sentences: how they lean together, strategic or receptive; what the body side and the mind side do; and, when an arrow sits on a boundary, which one a birth time minutes off could change.
+             */
+            summary: string;
+            /**
+             * The arrows read as one person, the most telling first: each Color through its own arrow, the direction with it, and the strongest sense on Determination; an arrow on a boundary held as a possibility and never read as fact; then where to begin. Written to the chart owner as you. Paragraphs, where there is more than one, are separated by a blank line (\n\n).
+             */
+            detailed: string;
+        };
+        /**
          * The four Variable arrows: Determination and Environment from the design side, Perspective and Motivation from the personality side. Together they form the Rave Variables / Primary Health System layer that sits beneath Type, Strategy, Authority, and Profile.
          */
         arrows: Array<{
@@ -36708,7 +36760,7 @@ export type CalculateVariablesResponses = {
              */
             key: string;
             /**
-             * Arrow name. Determination is the top-left arrow governing the Primary Health System and digestion, Environment the bottom-left arrow, Perspective the bottom-right arrow also called View, and Motivation the top-right arrow. Always English, whatever the lang parameter says. Use nameLocalized for anything a reader sees.
+             * Arrow name. Determination is the top-left arrow, how the system reads the way a person takes things in, Environment the bottom-left arrow, the setting it pictures, Perspective the bottom-right arrow also called View, and Motivation the top-right arrow. Always English, whatever the lang parameter says. Use nameLocalized for anything a reader sees.
              */
             name: string;
             /**
@@ -37822,7 +37874,7 @@ export type CalculateLuckPillarsResponses = {
                 keynote: string;
             };
             /**
-             * Which returned luck pillar this year falls inside, by its index. The year a period begins in counts as inside it, though the handover falls in a month of that year. 0 means the year falls before the first luck pillar begins, in the stretch still governed by the natal chart alone.
+             * Which luck pillar this year falls inside, by its index. The year a period begins in counts as inside it, though the handover falls in a month of that year. 0 means the year falls before the first luck pillar begins, in the stretch still governed by the natal chart alone. An index above the returned count names a later decade that was not requested.
              */
             luckPillarIndex: number;
         }>;
@@ -38115,6 +38167,10 @@ export type CalculateDayMasterStrengthResponses = {
              * Display name of the factor. Always English, whatever the lang parameter says. Use nameLocalized for anything a reader sees.
              */
             name: string;
+            /**
+             * Factor name in the requested language, for display only. Present only when lang is set to a language other than English, since in English it would repeat its canonical partner field exactly. Never compare against this value, compare against the canonical field beside it.
+             */
+            nameLocalized?: string;
             /**
              * The factor named in hanzi. Identical under every lang.
              */
@@ -40507,7 +40563,7 @@ export type GetZodiacCompatibilityResponses = {
          */
         sharedElementLocalized?: string;
         /**
-         * Composed reading of the pair. The branch relation supplies the shape and the two temperaments supply the substance, so the reading is specific to this pair without being authored for it.
+         * The pair read in the second person to the first sign: the branch relation, the combined phase for a trine, and what each sign brings. Swapping the signs reads another text; the same pair reads the same text on every call.
          */
         summary: string;
         /**
@@ -40519,7 +40575,7 @@ export type GetZodiacCompatibilityResponses = {
          */
         frictions: Array<string>;
         /**
-         * The one thing worth doing differently, specific to this relation rather than generic relationship guidance.
+         * One invitation for the pair, specific to the branch relation rather than generic relationship guidance.
          */
         advice: string;
     };
@@ -40746,7 +40802,7 @@ export type GetDailyZodiacReadingResponses = {
              */
             animal: string;
             /**
-             * Five Element phase of the day Heavenly Stem. Together with the sign own phase this sets the energy rating, through the classical generating and controlling cycles.
+             * Five Element phase of the day Heavenly Stem. Together with the phase of the sign this sets the energy rating, through the classical generating and controlling cycles.
              */
             element: string;
         };
@@ -40759,19 +40815,19 @@ export type GetDailyZodiacReadingResponses = {
          */
         energyRating: number;
         /**
-         * What the day does to this sign, from the branch relation and the phase of the day stem.
+         * The daily reading in the second person: how the day feels under its branch relation to this sign, the day animal and stem phase with the relation named, how the stem phase and its polarity stand to the phase of the sign, and what that brings forward in you. The same sign reads the same text all day, and no sentence repeats within a week.
          */
         overview: string;
         /**
-         * Relationship guidance for the day, specific to the branch relation.
+         * Closeness on a day of this branch relation, written for any reader: no partner assumed.
          */
         love: string;
         /**
-         * Work guidance for the day. Clash and harm days carry the traditional cautions about signings and launches.
+         * Work on the day, from what the day stem is to the sign: its phase and polarity against the phase of the sign, so two days of one phase read differently.
          */
         career: string;
         /**
-         * The one thing worth doing differently today, drawn from the relation and from this sign own habitual weak point.
+         * One invitation for the day, drawn from the branch relation.
          */
         advice: string;
         /**
@@ -40795,7 +40851,7 @@ export type GetDailyZodiacReadingResponses = {
              */
             relationship: string;
             /**
-             * One line on the year relationship, or on the Ben Ming Nian year when the year animal matches the sign.
+             * One line naming the year animal and how it stands to the sign, or the Ben Ming Nian year when the year animal matches the sign.
              */
             note: string;
         };

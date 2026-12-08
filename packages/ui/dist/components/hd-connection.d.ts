@@ -28,7 +28,7 @@ export declare class RoxyHdConnection extends RoxyDataElement<Connection> {
     private renderChart;
     protected renderData(d: Connection): import("lit").TemplateResult<1>;
     /**
-     * The four ways two charts can meet in a channel, in canonical order, each with what it means. The count is the aside, so the taxonomy and the tally read as one thing: a dynamic with no channels still shows, because its absence is as much a fact of the connection as its presence.
+     * The whole reading of the connection, then the four ways two charts can meet in a channel, in canonical order, each with what it means. The count is the aside, so the taxonomy and the tally read as one thing: a dynamic with no channels still shows, because its absence is as much a fact of the connection as its presence.
      */
     private renderDynamics;
     /**

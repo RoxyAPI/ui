@@ -116,7 +116,7 @@ export interface FieldCondition {
  * A GET collection on the API that lists the choices for one request field.
  *
  * @remarks
- * Two kinds reach a form, both resolved at build time into `generated/option-sources.ts`: a filter whose values the API serves as a list of their own (the letters the dream dictionary holds, the colours the crystal list filters on), and a free-string path identifier (`/dreams/symbols/{id}`), whose choices are the collection one segment up. The spec stays UI-agnostic either way: the first is a hint declared in the bindings config, the second is derived from the paths.
+ * Two kinds reach a form, both resolved at build time into `generated/option-sources.ts`: a filter whose values the API serves as a list of their own (the letters the dream dictionary holds, the colours the crystal list filters on), and a free-string path identifier (`/dreams/symbols/{id}`), whose choices are the collection one segment up, else the nearest one further up that serves its items (`/crystals/pairings/{id}` picks from `/crystals`). The spec stays UI-agnostic either way: the first is a hint declared in the bindings config, the second is derived from the paths.
  */
 export interface OptionSource {
     /** Path of the collection, leading slash. */
@@ -299,7 +299,7 @@ export declare function optionsFrom(json: unknown, field?: string): FieldOption[
 /** The total a paged collection reports, or undefined when it reports none. */
 export declare function totalOf(json: unknown): number | undefined;
 /**
- * The collection a free-string path identifier is chosen from: the GET one segment up, as the spec declares it, or undefined when there is none.
+ * The collection a free-string path identifier is chosen from: the GET one segment up, else the nearest collection further up that also serves its items by identifier, or undefined when there is none.
  *
  * @remarks
  * Only a FREE string qualifies: an enum already lists its choices, and a pattern, a format or a number type already tells the input what to accept. So `/dreams/symbols/{id}` picks from `/dreams/symbols`, `/crystals/{id}` from `/crystals`, and `/numerology/meanings/{number}`, whose pattern names its twelve values, keeps its input.
@@ -309,5 +309,7 @@ export declare function pickerSource(spec: SpecDoc, path: string, param: {
     required?: boolean;
     schema?: OpenApiSchema;
 }): OptionSource | undefined;
+/** The model with every free-string path identifier naming the collection it picks from, for a build that holds the whole spec, bound or not; a field that already names one keeps it. */
+export declare function withPickerSources(model: FormModel, spec: SpecDoc, path: string, op: OperationSchema): FormModel;
 /** How a GET collection is read for its choices: its search parameter, its largest page and whether it is localized, all from its declared query parameters. */
 export declare function collectionSource(spec: SpecDoc, path: string): OptionSource | undefined;

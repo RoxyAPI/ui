@@ -1,3 +1,5 @@
+/** The stacked rules alone, for a stylesheet that stacks at a container width of its own; never adopted outside a container query. */
+export declare const stackedRules: import("lit").CSSResult;
 /**
  * A data table that stacks into rows of label and value once its card is too narrow to hold its columns.
  *
